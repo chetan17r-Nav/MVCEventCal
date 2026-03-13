@@ -1,0 +1,32 @@
+﻿@{
+    ViewBag.Title = "Calendar";
+}
+
+<h2>Event Calendar</h2>
+
+<link href="https://cdn.jsdelivr.net/npm/fullcalendar@3.10.2/dist/fullcalendar.min.css" rel="stylesheet" />
+
+<div id="calendar" style="max-width:900px; margin:40px auto; background-color:white; padding:15px;"></div>
+
+@section scripts{
+    <script src="https://cdn.jsdelivr.net/npm/moment@2.29.1/moment.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@3.10.2/dist/fullcalendar.min.js"></script>
+
+    <script>
+        $(function () {
+            $('#calendar').fullCalendar({
+                height: 650,
+                defaultView: 'month',
+                editable: false,
+                eventLimit: true,
+                displayEventTime: true,
+                header: {
+                    left: 'prev,next today',
+                    center: 'title',
+                    right: 'month,agendaWeek,agendaDay'
+                },
+                events: '/Events/GetEvents'
+            });
+        });
+    </script>
+}
